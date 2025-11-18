@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geography Revision Hub</title>
+<style>
+:root{
+  --bg:#e0f7fa;
+  --card:#ffffff;
+  --accent:#ff5722;
+  --accent-dark:#e64a19;
+  --muted:#607d8b;
+  --font:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --shadow-normal:0 6px 18px rgba(0,0,0,0.08);
+  --shadow-hover:0 10px 25px rgba(0,0,0,0.15);
+}
+*{box-sizing:border-box;font-family:var(--font);}
+body{margin:0;background:var(--bg);color:#0b1320;}
+header{background:var(--accent);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 8px rgba(0,0,0,0.2);}
+header h1{margin:0;font-size:1.5em;}
+header h2{margin:0;font-size:1.2em;}
+nav a{color:#fff;text-decoration:none;margin-left:15px;font-weight:bold;cursor:pointer;transition:0.3s;}
+nav a:hover{text-decoration:underline;opacity:0.85;transform:scale(1.05);}
+.hidden{display:none;}
+.container{max-width:1200px;margin:20px auto;padding:10px;}
+.card{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow-normal);margin-bottom:20px;transition:0.3s ease;}
+.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px);}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:center;}
+th{color:var(--muted);}
+tbody tr:hover{background:#ffe0b2;cursor:pointer;transition:0.25s;}
+button{padding:8px 12px;border:none;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;transition:0.2s ease;}
+button:hover{background:var(--accent-dark);transform:scale(1.05);}
+input, select{padding:8px;border:1px solid #ccc;border-radius:6px;margin:5px 0;width:100%;transition:0.25s;}
+input:focus, select:focus{border-color:var(--accent);box-shadow:0 0 6px rgba(255,87,34,0.4);outline:none;}
+footer{text-align:center;padding:20px;background:#fff;border-top:1px solid #ddd;margin-top:20px;color:#555;font-size:0.9em;}
+.tx-log{max-height:150px;overflow:auto;font-size:14px;}
+ul{list-style:none;padding-left:0;}
+ul li{padding:5px 0;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Geography Revision Hub</h1>
+  <h2 id="user-role-name">FRIDAH</h2>
+  <nav id="main-nav" class="hidden">
+    <a onclick="showSection('dashboard')">Dashboard</a>
+    <a onclick="showSection('notes')">Notes</a>
+    <a onclick="showSection('assignments')">Assignments</a>
+    <a onclick="showSection('quizzes')">Quizzes</a>
+    <a onclick="showSection('timetable')">Timetable</a>
+    <a onclick="showSection('fees')">Fees</a>
+    <a onclick="showSection('messages')">Messages</a>
+    <a onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- Login Screen -->
+  <div id="login-screen" class="card">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter Admission Number / Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <select id="role">
+      <option value="student">Student</option>
+      <option value="teacher">Teacher</option>
+    </select>
+    <button onclick="login()">Login</button>
+    <p style="font-size:14px;color:var(--muted);margin-top:5px;">Demo: Enter any username/password</p>
+  </div>
+
+  <!-- Portal -->
+  <div id="portal" class="hidden">
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="card hidden">
+      <h2 id="welcome">Welcome Faith</h2>
+      <p>Total Units: <span id="total-courses">0</span></p>
+      <p>Pending Assignments: <span id="pending-assignments">0</span></p>
+    </div>
+
+    <!-- Notes -->
+    <div id="notes" class="card hidden">
+      <h2>Geography Notes</h2>
+      <ul id="note-list"></ul>
+    </div>
+
+    <!-- Assignments -->
+    <div id="assignments" class="card hidden">
+      <h2>Assignments</h2>
+      <ul id="assignment-list"></ul>
+    </div>
+
+    <!-- Quizzes -->
+    <div id="quizzes" class="card hidden">
+      <h2>Quizzes</h2>
+      <ul id="quiz-list"></ul>
+    </div>
+
+    <!-- Timetable -->
+    <div id="timetable" class="card hidden">
+      <h2>Timetable</h2>
+      <table>
+        <thead><tr><th>Day</th><th>8:30-10:00</th><th>10:15-12:00</th><th>1:00-3:00</th></tr></thead>
+        <tbody>
+          <tr><td>Mon</td><td>Urbanisation</td><td>Maps</td><td>Climate</td></tr>
+          <tr><td>Tue</td><td>Folding</td><td>Erosion</td><td>Deposition</td></tr>
+          <tr><td>Wed</td><td>Vulcanicity</td><td>Weathering</td><td>Plate Tectonics</td></tr>
+          <tr><td>Thu</td><td>Population Studies</td><td>Climate</td><td>Maps</td></tr>
+          <tr><td>Fri</td><td>Urbanisation</td><td>Folding</td><td>Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Fees -->
+    <div id="fees" class="card hidden">
+      <h2>Fees</h2>
+      <p>Total Fees Remaining: KES <span id="fee-total">22700</span></p>
+      <input type="number" id="pay-amount" placeholder="Enter amount to pay">
+      <button onclick="payFees()">Pay Fees</button>
+      <div id="fee-log" class="tx-log">No payments yet.</div>
+    </div>
+
+    <!-- Messages -->
+    <div id="messages" class="card hidden">
+      <h2>Messages</h2>
+      <div id="message-log" class="tx-log">No messages yet.</div>
+      <input type="text" id="msg-text" placeholder="Type message">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Geography Revision Hub
+</footer>
+
+<script>
+// Accept any login
+let currentUser = {name:'', role:'student', feesPaid:[], messages:[]};
+
+// Geography units
+let courses = [
+  "Urbanisation",
+  "Folding",
+  "Vulcanicity",
+  "Weathering",
+  "Plate Tectonics",
+  "Erosion",
+  "Deposition",
+  "Maps",
+  "Climate",
+  "Population Studies"
+];
+
+// Sample assignments and quizzes
+let assignments = [
+  {title:"Urbanisation Assignment", course:"Urbanisation"},
+  {title:"Vulcanicity Essay", course:"Vulcanicity"},
+  {title:"Erosion Case Study", course:"Erosion"}
+];
+
+let quizzes = [
+  {title:"Folding Quiz", course:"Folding"},
+  {title:"Climate MCQs", course:"Climate"},
+  {title:"Plate Tectonics Quiz", course:"Plate Tectonics"}
+];
+
+let notes = {
+  "Urbanisation":"Study of cities, growth, and population movement.",
+  "Folding":"Formation of folds in rocks due to tectonic pressure.",
+  "Vulcanicity":"Volcanic activity and its effects on landforms.",
+  "Weathering":"Physical and chemical breakdown of rocks.",
+  "Plate Tectonics":"Movement of Earth's plates and associated phenomena.",
+  "Erosion":"Removal of soil/rock by water, wind, or ice.",
+  "Deposition":"Laying down of eroded materials.",
+  "Maps":"Reading, interpreting, and drawing maps.",
+  "Climate":"Weather patterns, global climates, and influencing factors.",
+  "Population Studies":"Demography, population distribution, and growth trends."
+};
+
+let totalFees = 187600;
+
+// Login
+function login(){
+  let username = document.getElementById("username").value.trim();
+  if(!username){username="Guest";}
+  currentUser.name = username;
+  currentUser.role = document.getElementById("role").value;
+
+  document.getElementById("login-screen").classList.add("hidden");
+  document.getElementById("portal").classList.remove("hidden");
+  document.getElementById("main-nav").classList.remove("hidden");
+  document.getElementById("user-role-name").textContent = `${currentUser.name} (${currentUser.role})`;
+  document.getElementById("welcome").textContent = `Welcome, ${currentUser.name}`;
+
+  updateDashboard();
+  renderCourses();
+  renderAssignments();
+  renderQuizzes();
+  renderNotes();
+  renderFees();
+  renderMessages();
+  showSection("dashboard");
+}
+
+// Logout
+function logout(){
+  if(confirm("Logout?")){
+    document.getElementById("portal").classList.add("hidden");
+    document.getElementById("main-nav").classList.add("hidden");
+    document.getElementById("login-screen").classList.remove("hidden");
+    document.getElementById("username").value="";
+    document.getElementById("password").value="";
+  }
+}
+
+// Navigation
+function showSection(section){
+  ["dashboard","notes","assignments","quizzes","timetable","fees","messages"].forEach(s=>{
+    document.getElementById(s).classList.add("hidden");
+  });
+  document.getElementById(section).classList.remove("hidden");
+}
+
+// Dashboard
+function updateDashboard(){
+  document.getElementById("total-courses").textContent = courses.length;
+  document.getElementById("pending-assignments").textContent = assignments.length;
+}
+
+// Render units
+function renderCourses(){
+  const list = document.getElementById("course-list");
+  if(!list) return;
+  list.innerHTML = "";
+  courses.forEach(c=>{
+    let li = document.createElement("li");
+    li.textContent = c;
+    list.appendChild(li);
+  });
+}
+
+// Render assignments
+function renderAssignments(){
+  const list = document.getElementById("assignment-list");
+  list.innerHTML = "";
+  assignments.forEach(a=>{
+    let li = document.createElement("li");
+    li.textContent = `${a.title} (${a.course})`;
+    list.appendChild(li);
+  });
+}
+
+// Render quizzes
+function renderQuizzes(){
+  const list = document.getElementById("quiz-list");
+  list.innerHTML = "";
+  quizzes.forEach(q=>{
+    let li = document.createElement("li");
+    li.textContent = `${q.title} (${q.course})`;
+    list.appendChild(li);
+  });
+}
+
+// Render notes
+function renderNotes(){
+  const list = document.getElementById("note-list");
+  list.innerHTML = "";
+  for(let unit in notes){
+    let li = document.createElement("li");
+    li.innerHTML = `<b>${unit}:</b> ${notes[unit]}`;
+    list.appendChild(li);
+  }
+}
+
+// Fees
+function renderFees(){
+  let paid = currentUser.feesPaid.reduce((a,b)=>a+b,0);
+  let remaining = totalFees - paid;
+  document.getElementById("fee-total").textContent = remaining;
+  const log = document.getElementById("fee-log");
+  log.innerHTML = currentUser.feesPaid.length ? currentUser.feesPaid.map(f=>`Paid KES ${f}<br>`).join("") : "No payments yet.";
+}
+
+function payFees(){
+  let amount = parseInt(document.getElementById("pay-amount").value);
+  if(!amount || amount<=0){alert("Enter valid amount");return;}
+  currentUser.feesPaid.push(amount);
+  document.getElementById("pay-amount").value="";
+  renderFees();
+}
+
+// Messages
+function renderMessages(){
+  const log = document.getElementById("message-log");
+  log.innerHTML = currentUser.messages.length ? currentUser.messages.map(m=>`${m}<br>`).join("") : "No messages yet.";
+}
+
+function sendMessage(){
+  let msg = document.getElementById("msg-text").value.trim();
+  if(!msg){alert("Enter message");return;}
+  currentUser.messages.push(`${currentUser.name}: ${msg}`);
+  document.getElementById("msg-text").value="";
+  renderMessages();
+}
+</script>
+
+</body>
+</html>
